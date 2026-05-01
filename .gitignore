@@ -8,6 +8,7 @@ yarn-error.log*
 
 # Arquivos temporários de editores (ex: Code Runner do VS Code)
 tempCodeRunnerFile.js
+todo.txt
 
 # Arquivos de sistema operacional
 .DS_Store
