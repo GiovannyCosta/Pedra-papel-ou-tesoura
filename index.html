@@ -1,29 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/hand.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="hand.css">
+    <title>Pedra, Papel e Tesoura</title>
 </head>
 
 <body>
-    <div class="container">
-        <h2>Pedra, papel e tesoura</h2>
-        <p id="bot"></p>
-        <p id="placar"></p>
+    <main class="game" aria-labelledby="game-title">
+        <section class="scoreboard" aria-label="Placar">
+            <div>
+                <span>Jogador</span>
+                <strong id="player-score">0</strong>
+            </div>
+            <div class="round-status" id="round-status" aria-live="polite">Escolha sua jogada</div>
+            <div>
+                <span>Bot</span>
+                <strong id="bot-score">0</strong>
+            </div>
+        </section>
 
-        <button id="pedra">Pedra</button>
-        <button id="papel">Papel</button>
-        <button id="tesoura">Tesoura</button>
+        <section class="arena">
+            <p class="eyebrow">Melhor clique vence</p>
+            <h1 id="game-title">Pedra, Papel e Tesoura</h1>
+            <p class="result" id="result">Toque em uma das imagens para jogar.</p>
 
-    </div>
+            <div class="choices" aria-label="Escolhas do jogador">
+                <button class="choice-button" type="button" data-choice="Pedra" aria-label="Jogar pedra">
+                    <img src="src/img/icon-rock.svg" alt="">
+                    <span>Pedra</span>
+                </button>
+                <button class="choice-button" type="button" data-choice="Papel" aria-label="Jogar papel">
+                    <img src="src/img/icon-paper.svg" alt="">
+                    <span>Papel</span>
+                </button>
+                <button class="choice-button" type="button" data-choice="Tesoura" aria-label="Jogar tesoura">
+                    <img src="src/img/icon-scissors.svg" alt="">
+                    <span>Tesoura</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="round-panel" aria-label="Jogadas da rodada">
+            <div>
+                <span>Sua jogada</span>
+                <strong id="player-choice">-</strong>
+            </div>
+            <div>
+                <span>Jogada do bot</span>
+                <strong id="bot-choice">-</strong>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
 </body>
-<script src="/main.js"></script>
-<script src="/modulo.js"></script>
 
 </html>

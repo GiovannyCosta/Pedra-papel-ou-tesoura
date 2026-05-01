@@ -1,40 +1,85 @@
-const painelBot = document.getElementById("bot");
-const placar = document.getElementById("placar");
+const choices = ["Pedra", "Papel", "Tesoura"];
+const winsAgainst = {
+  Pedra: "Tesoura",
+  Papel: "Pedra",
+  Tesoura: "Papel",
+};
 
-const pedra = document.getElementById("pedra");
-const papel = document.getElementById("papel");
-const tesoura = document.getElementById("tesoura");
+const result = document.getElementById("result");
+const roundStatus = document.getElementById("round-status");
+const playerScore = document.getElementById("player-score");
+const botScore = document.getElementById("bot-score");
+const playerChoice = document.getElementById("player-choice");
+const botChoice = document.getElementById("bot-choice");
+const choiceButtons = document.querySelectorAll(".choice-button");
 
-const gameMode = ["Pedra", "Papel", "Tesoura"];
-let botWon = 0;
-let jogadorWon = 0;
-function jogadaJogador(jogada) {
-  const gameRound = gameMode[Math.floor(Math.random() * gameMode.length)];
-  console.log("Jogador escolheu: " + jogada);
-  console.log("Bot escolheu: " + gameRound);
-  determinarVencedor(jogada, gameRound);
-  placar.innerHTML = `Placar: bot ${botWon} x jogador ${jogadorWon}`;
+let score = {
+  player: 0,
+  bot: 0,
+};
+
+function getBotChoice() {
+  return choices[Math.floor(Math.random() * choices.length)];
 }
-function determinarVencedor(jogadaJogador, jogadaBot) {
-  if (jogadaJogador === jogadaBot) {
-    painelBot.innerHTML = `O bot escolheu: ${jogadaBot}<br>Empate!`;
-  } else if (
-    (jogadaJogador === "Pedra" && jogadaBot === "Tesoura") ||
-    (jogadaJogador === "Papel" && jogadaBot === "Pedra") ||
-    (jogadaJogador === "Tesoura" && jogadaBot === "Papel")
-  ) {
-    painelBot.innerHTML = `O bot escolheu: ${jogadaBot}<br>Você venceu!`;
-    jogadorWon++;
-  } else {
-    painelBot.innerHTML = `O bot escolheu: ${jogadaBot}<br>Você perdeu!`;
-    botWon++;
+
+function getRoundResult(playerMove, botMove) {
+  if (playerMove === botMove) {
+    return "draw";
   }
+
+  return winsAgainst[playerMove] === botMove ? "player" : "bot";
 }
 
-pedra.addEventListener("click", () => jogadaJogador("Pedra"));
-papel.addEventListener("click", () => jogadaJogador("Papel"));
-tesoura.addEventListener("click", () => jogadaJogador("Tesoura"));
+function updateSelectedButton(playerMove) {
+  choiceButtons.forEach((button) => {
+    button.classList.toggle("is-selected", button.dataset.choice === playerMove);
+  });
+}
 
-// eu chamo a funcao jogadaJogador toda vez que clico em um dos botoes;
-// em jogada jogadaJogador, todas as vezes que ela for chamada, a outra função determinarVencedor também é chamada
-//
+function updateScoreboard(roundWinner) {
+  if (roundWinner === "player") {
+    score.player += 1;
+  }
+
+  if (roundWinner === "bot") {
+    score.bot += 1;
+  }
+
+  playerScore.textContent = score.player;
+  botScore.textContent = score.bot;
+}
+
+function updateRoundText(playerMove, botMove, roundWinner) {
+  playerChoice.textContent = playerMove;
+  botChoice.textContent = botMove;
+
+  if (roundWinner === "draw") {
+    roundStatus.textContent = "Empate";
+    result.textContent = `Voces dois escolheram ${playerMove}. A rodada ficou empatada.`;
+    return;
+  }
+
+  if (roundWinner === "player") {
+    roundStatus.textContent = "Voce venceu";
+    result.textContent = `${playerMove} vence ${botMove}. Ponto para voce!`;
+    return;
+  }
+
+  roundStatus.textContent = "Bot venceu";
+  result.textContent = `${botMove} vence ${playerMove}. Ponto para o bot.`;
+}
+
+function playRound(playerMove) {
+  const botMove = getBotChoice();
+  const roundWinner = getRoundResult(playerMove, botMove);
+
+  updateSelectedButton(playerMove);
+  updateScoreboard(roundWinner);
+  updateRoundText(playerMove, botMove, roundWinner);
+}
+
+choiceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    playRound(button.dataset.choice);
+  });
+});
