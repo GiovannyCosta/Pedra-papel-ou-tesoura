@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/js/game-core.js && node --check src/js/main.js && node --test"
+  },
   "dependencies": {
     "prompt-sync": "^4.2.0"
   }

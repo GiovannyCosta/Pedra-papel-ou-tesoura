@@ -1,43 +1,88 @@
-# 🪨📄✂️ Pedra, Papel e Tesoura
+<p align="center">
+  <img src="./src/img/readme/trinca-banner.png" alt="TRINCA — Arena do Caos" width="100%">
+</p>
 
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+<p align="center">
+  <strong>Pedra, papel e tesoura transformado em uma arena rápida, responsiva e cheia de personalidade.</strong>
+</p>
 
-Um projeto simples do clássico jogo "Pedra, Papel e Tesoura", desenvolvido com duas interfaces diferentes: uma versão interativa para navegadores Web e uma versão via linha de comando (CLI) rodando no terminal.
+<p align="center">
+  <a href="https://pedra-papel-tesoura-game.netlify.app/"><strong>Jogar agora</strong></a>
+  ·
+  <a href="https://github.com/GiovannyCosta/Pedra-papel-ou-tesoura">Repositório</a>
+</p>
 
-## Tecnologias Utilizadas
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E">
+  <img alt="Testes" src="https://img.shields.io/badge/testes-node%3Atest-c9ff3d?style=flat-square&logo=node.js&logoColor=111">
+</p>
 
-- **Frontend:** HTML5, CSS3, JavaScript (Vanilla)
-- **Backend/CLI:** Node.js
-- **Dependências:** `prompt-sync` (para capturar entradas do usuário no terminal)
+## Sobre
 
-## 🎮 Como Jogar
+TRINCA — Arena do Caos é uma releitura do clássico Pedra, Papel e Tesoura. O jogador enfrenta um bot com escolhas balanceadas por ciclos embaralhados, efeitos sonoros, reações visuais e dois formatos de partida.
 
-Você pode escolher jogar pelo navegador (com interface gráfica) ou pelo terminal (modo texto):
+## Modos de jogo
 
-### 🌐 Opção 1: Versão Web (Navegador)
+- **Corrida até 10:** vence quem alcançar dez pontos primeiro.
+- **Modo infinito:** o placar continua sem limite e a escala de progresso acompanha o maior resultado.
 
-Ideal para jogar com uma interface gráfica e acompanhar um placar contínuo.
+## Recursos
 
-1. Navegue até a pasta do projeto.
-2. Abra o arquivo `index.html` em qualquer navegador web.
-3. Clique nos botões **Pedra**, **Papel** ou **Tesoura** para jogar contra o Bot!
+- Interface responsiva para celular, tablet e desktop.
+- Controles por clique ou pelas teclas `1`, `2` e `3`.
+- Intervalo de segurança entre jogadas para evitar cliques repetidos.
+- Histórico dos últimos rounds e indicador de sequência.
+- Sons, animações, reações do bot e celebrações especiais.
+- Controle para ativar ou desativar o áudio.
+- Respeito à preferência de redução de movimento do sistema.
 
-### 💻 Opção 2: Versão Terminal (Node.js / CLI)
+## Executando localmente
 
-Ideal para partidas rápidas direto da linha de comando.
+Clone o projeto e abra o arquivo `index.html` no navegador. Não há etapa de build para a interface web.
 
-**Pré-requisitos:** Certifique-se de ter o [Node.js](https://nodejs.org/) instalado em sua máquina.
+```bash
+git clone https://github.com/GiovannyCosta/Pedra-papel-ou-tesoura.git
+cd Pedra-papel-ou-tesoura
+```
 
-1. Clone este repositório ou baixe os arquivos para o seu computador.
-2. Abra o terminal na pasta raiz do projeto.
-3. Instale as dependências necessárias executando o comando abaixo:
-   ```bash
-   npm install prompt-sync
-   ```
-4. Execute o arquivo do jogo com o comando:
-    ```bash
-    node model.js
-    ```
+Para executar a versão de terminal:
+
+```bash
+npm install
+node model.js
+```
+
+## Testes
+
+Os testes usam o executor nativo do Node.js e cobrem as regras da partida, empates, validação das jogadas, ciclo balanceado do bot e escala do modo infinito.
+
+```bash
+npm test
+```
+
+Para validar sintaxe e testes em um único comando:
+
+```bash
+npm run check
+```
+
+## Estrutura principal
+
+```text
+src/
+  css/hand.css          Estilos e responsividade
+  img/                  Ícones e banner do projeto
+  js/game-core.js       Regras testáveis do jogo
+  js/main.js            Interface, animações e áudio
+  sounds/               Efeitos sonoros
+tests/
+  game-core.test.js     Testes unitários
+```
+
+## Publicação
+
+O projeto está disponível no Netlify:
+
+**https://pedra-papel-tesoura-game.netlify.app/**

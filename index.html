@@ -1,61 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b14" />
+    <meta
+      name="description"
+      content="TRINCA: um duelo eletrizante de Pedra, Papel e Tesoura."
+    />
+    <link rel="stylesheet" href="./src/css/hand.css" />
+    <link
+      rel="shortcut icon"
+      href="./src/ico/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>TRINCA — Arena do Caos</title>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-label="Carregando o jogo">
+      <div class="loader-icons" aria-hidden="true">
+        <span>🪨</span><span>📄</span><span>✂️</span>
+      </div>
+      <strong>PREPARANDO A ARENA</strong>
+      <div class="loader-track"><i></i></div>
+    </div>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/css/hand.css">
-    <title>Pedra, Papel e Tesoura</title>
-</head>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <main class="game" id="game">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TRINCA — Arena do Caos"
+          ><i></i> TRINCA <span>ARENA DO CAOS</span></a
+        >
+        <div class="match-info">
+          <span>PARTIDA</span><strong id="match-number">01</strong>
+        </div>
+        <button
+          class="icon-button"
+          id="sound-toggle"
+          type="button"
+          aria-label="Desativar som"
+          title="Som ligado"
+        >
+          🔊
+        </button>
+      </header>
 
-<body>
-    <main class="game" aria-labelledby="game-title">
-        <section class="scoreboard" aria-label="Placar">
-            <div>
-                <span>Jogador</span>
-                <strong id="player-score">0</strong>
-            </div>
-            <div class="round-status" id="round-status" aria-live="polite">Escolha sua jogada</div>
-            <div>
-                <span>Bot</span>
-                <strong id="bot-score">0</strong>
-            </div>
-        </section>
+      <nav class="mode-switch" aria-label="Modo de jogo">
+        <button class="active" type="button" data-mode="round">
+          <span>🏆</span><strong>CORRIDA ATÉ 10</strong
+          ><small>Quem chegar primeiro vence</small>
+        </button>
+        <button type="button" data-mode="infinite">
+          <span>∞</span><strong>MODO INFINITO</strong
+          ><small>Jogue sem limite de pontos</small>
+        </button>
+      </nav>
 
-        <section class="arena">
-            <p class="eyebrow">Melhor clique vence</p>
-            <h1 id="game-title">Pedra, Papel e Tesoura</h1>
-            <p class="result" id="result">Toque em uma das imagens para jogar.</p>
+      <section class="scoreboard" aria-label="Placar da partida">
+        <article class="fighter player-card">
+          <div>
+            <span>VOCÊ</span><small id="player-streak">PRONTO PARA LUTAR</small>
+          </div>
+          <strong id="player-score">0</strong>
+          <div class="progress"><i id="player-progress"></i></div>
+        </article>
+        <div class="target">
+          <span id="target-label">PRIMEIRO A</span
+          ><strong id="target-value">10</strong
+          ><small id="round-number">ROUND 01</small>
+        </div>
+        <article class="fighter bot-card">
+          <strong id="bot-score">0</strong>
+          <div>
+            <span>BOT</span><small id="bot-streak">MODO IMPREVISÍVEL</small>
+          </div>
+          <div class="progress"><i id="bot-progress"></i></div>
+        </article>
+      </section>
 
-            <div class="choices" aria-label="Escolhas do jogador">
-                <button class="choice-button" type="button" data-choice="Pedra" aria-label="Jogar pedra">
-                    <img src="src/img/icon-rock.svg" alt="">
-                    <span>Pedra</span>
-                </button>
-                <button class="choice-button" type="button" data-choice="Papel" aria-label="Jogar papel">
-                    <img src="src/img/icon-paper.svg" alt="">
-                    <span>Papel</span>
-                </button>
-                <button class="choice-button" type="button" data-choice="Tesoura" aria-label="Jogar tesoura">
-                    <img src="src/img/icon-scissors.svg" alt="">
-                    <span>Tesoura</span>
-                </button>
-            </div>
-        </section>
+      <section class="arena" id="arena" aria-labelledby="game-title">
+        <div class="arena-copy">
+          <p class="eyebrow"><i></i> DUELO EM ANDAMENTO <i></i></p>
+          <h1 id="game-title">FAÇA SUA <em>JOGADA</em></h1>
+          <p class="result" id="result" aria-live="polite">
+            Escolha sua arma. O bot não vai pegar leve.
+          </p>
+        </div>
 
-        <section class="round-panel" aria-label="Jogadas da rodada">
-            <div>
-                <span>Sua jogada</span>
-                <strong id="player-choice">-</strong>
-            </div>
-            <div>
-                <span>Jogada do bot</span>
-                <strong id="bot-choice">-</strong>
-            </div>
-        </section>
+        <div class="duel" aria-label="Jogadas da rodada">
+          <div class="hand-side player-hand">
+            <span class="side-label">SUA JOGADA</span>
+            <div class="hand-display" id="player-hand">?</div>
+            <strong id="player-choice">AGUARDANDO</strong>
+          </div>
+          <div class="versus">
+            <b>VS</b><span id="round-status">ESCOLHA</span>
+          </div>
+          <div class="hand-side bot-hand">
+            <span class="side-label">JOGADA DO BOT</span>
+            <div class="bot-emotes" id="bot-emotes" aria-hidden="true"></div>
+            <div class="hand-display mystery" id="bot-hand">?</div>
+            <strong id="bot-choice">OCULTA</strong>
+          </div>
+        </div>
+
+        <div class="choices" aria-label="Escolhas do jogador">
+          <button
+            class="choice-button rock"
+            type="button"
+            data-choice="Pedra"
+            aria-label="Jogar pedra"
+          >
+            <kbd>1</kbd><img src="./src/img/icon-rock.svg" alt="" /><span
+              >Pedra</span
+            ><small>Esmaga tesoura</small>
+          </button>
+          <button
+            class="choice-button paper"
+            type="button"
+            data-choice="Papel"
+            aria-label="Jogar papel"
+          >
+            <kbd>2</kbd><img src="./src/img/icon-paper.svg" alt="" /><span
+              >Papel</span
+            ><small>Cobre pedra</small>
+          </button>
+          <button
+            class="choice-button scissors"
+            type="button"
+            data-choice="Tesoura"
+            aria-label="Jogar tesoura"
+          >
+            <kbd>3</kbd><img src="./src/img/icon-scissors.svg" alt="" /><span
+              >Tesoura</span
+            ><small>Corta papel</small>
+          </button>
+        </div>
+        <div class="cooldown" id="cooldown" aria-live="polite">
+          <i id="cooldown-bar"></i
+          ><span id="cooldown-text">PRONTO PARA JOGAR</span>
+        </div>
+        <p class="tip">
+          Use as teclas <b>1</b>, <b>2</b> ou <b>3</b> para jogar
+        </p>
+      </section>
+
+      <footer class="game-footer">
+        <div class="history">
+          <span>ÚLTIMOS ROUNDS</span>
+          <div id="history-list"><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i></div>
+        </div>
+        <div class="footer-actions">
+          <a
+            class="repo-button"
+            href="https://github.com/GiovannyCosta/Pedra-papel-ou-tesoura"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Acessar repositório do TRINCA no GitHub"
+            >&lt;/&gt; REPOSITÓRIO <span>↗</span></a
+          >
+          <button class="reset-button" id="reset-button" type="button">
+            ↻ REINICIAR
+          </button>
+        </div>
+      </footer>
     </main>
 
-    <script src="./src/js/main.js"></script>
-</body>
+    <section
+      class="match-modal"
+      id="match-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <span class="modal-icon" id="modal-icon">🏆</span>
+        <p id="modal-kicker">10 VITÓRIAS</p>
+        <h2 id="modal-title">VOCÊ DOMINOU<br />A ARENA!</h2>
+        <p id="modal-copy">Uma sequência digna de campeão.</p>
+        <div class="final-score">
+          <strong id="final-player">10</strong><span>PLACAR FINAL</span
+          ><strong id="final-bot">0</strong>
+        </div>
+        <button id="play-again" type="button">
+          JOGAR NOVAMENTE <span>→</span>
+        </button>
+      </div>
+    </section>
 
+    <audio
+      id="sound-win"
+      src="./src/sounds/correct-sound.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-streak"
+      src="./src/sounds/perfect.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="sound-achievement"
+      src="./src/sounds/Achievement.mp3"
+      preload="auto"
+    ></audio>
+    <script src="./src/js/game-core.js"></script>
+    <script src="./src/js/main.js"></script>
+  </body>
 </html>
