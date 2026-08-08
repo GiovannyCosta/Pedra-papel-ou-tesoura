@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Pedra, papel e tesoura transformado em uma arena rápida, responsiva e cheia de personalidade.</strong>
+  <strong>Pedra, papel e tesoura em uma arena rápida, responsiva e cheia de personalidade.</strong>
 </p>
 
 <p align="center">
