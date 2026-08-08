@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pedra-papel-tesoura-game.netlify.app/"><strong>Jogar agora</strong></a>
+  <a href="https://trincacaos.netlify.app/"><strong>Jogar agora</strong></a>
   ·
   <a href="https://github.com/GiovannyCosta/Pedra-papel-ou-tesoura">Repositório</a>
 </p>
@@ -85,4 +85,4 @@ tests/
 
 O projeto está disponível no Netlify:
 
-**https://pedra-papel-tesoura-game.netlify.app/**
+**https://trincacaos.netlify.app/**
