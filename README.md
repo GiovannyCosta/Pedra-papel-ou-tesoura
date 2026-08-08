@@ -1,7 +1,6 @@
 <p align="center">
   <img src="./src/img/readme/trinca-banner.png" alt="TRINCA — Arena do Caos" width="100%">
 </p>
-
 <p align="center">
   <strong>Pedra, papel e tesoura transformado em uma arena rápida, responsiva e cheia de personalidade.</strong>
 </p>
@@ -86,3 +85,7 @@ tests/
 O projeto está disponível no Netlify:
 
 **https://trincacaos.netlify.app/**
+
+<p align="center">
+    Desenvolvido com ✂️🪨📄 e dedicação  por <strong>Giovanny Costa  | Arghata</strong>.
+</p>
